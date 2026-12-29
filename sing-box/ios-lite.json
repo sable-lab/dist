@@ -1,0 +1,1321 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_bootstrap",
+        "type": "udp",
+        "server": "223.5.5.5"
+      },
+      {
+        "tag": "dns_hosts",
+        "type": "hosts",
+        "predefined": {
+          "dns.alidns.com": [
+            "223.5.5.5",
+            "223.6.6.6",
+            "2400:3200::1",
+            "2400:3200:baba::1"
+          ],
+          "doh.pub": [
+            "1.12.12.12",
+            "120.53.53.53"
+          ],
+          "dns.cloudflare.com": [
+            "1.1.1.1",
+            "1.0.0.1",
+            "2606:4700:4700::1111",
+            "2606:4700:4700::1001"
+          ],
+          "dns.google": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "2001:4860:4860::8888",
+            "2001:4860:4860::8844"
+          ]
+        }
+      },
+      {
+        "tag": "dns_direct",
+        "type": "https",
+        "server": "dns.alidns.com",
+        "path": "/dns-query",
+        "domain_resolver": "dns_bootstrap"
+      },
+      {
+        "tag": "dns_remote",
+        "type": "https",
+        "server": "dns.cloudflare.com",
+        "path": "/dns-query",
+        "detour": "默认代理",
+        "domain_resolver": "dns_bootstrap"
+      },
+      {
+        "tag": "dns_fakeip",
+        "type": "fakeip",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      }
+    ],
+    "rules": [
+      {
+        "domain": [
+          "dns.alidns.com",
+          "doh.pub",
+          "dns.cloudflare.com",
+          "dns.google"
+        ],
+        "server": "dns_hosts"
+      },
+      {
+        "domain_suffix": [
+          "mcdn.bilivideo.com",
+          "mcdn.bilivideo.cn"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "private",
+          "cn_lite",
+          "public_tracker",
+          "extra_cn",
+          "apple_cn",
+          "microsoft_cn"
+        ],
+        "server": "dns_direct"
+      },
+      {
+        "domain": [
+          "connectivitycheck.gstatic.com",
+          "connectivitycheck.platform.hicloud.com",
+          "connect.rom.miui.com",
+          "captive.apple.com",
+          "time-ios.apple.com",
+          "localhost.ptlogin2.qq.com",
+          "localhost.sec.qq.com",
+          "localhost.work.weixin.qq.com"
+        ],
+        "server": "dns_direct"
+      },
+      {
+        "domain_suffix": [
+          "msftconnecttest.com",
+          "msftncsi.com",
+          "pool.ntp.org",
+          "xboxlive.com",
+          "srv.nintendo.net",
+          "stun.playstation.net",
+          "local",
+          "home.arpa",
+          "lan",
+          "bilibili.com",
+          "bilivideo.com",
+          "hdslb.com",
+          "apple.com"
+        ],
+        "server": "dns_direct"
+      },
+      {
+        "domain_regex": [
+          "^time\\.[^.]+\\.com$",
+          "^time\\.[^.]+\\.gov$",
+          "^time\\.[^.]+\\.apple\\.com$",
+          "^stun\\.[^.]+\\.[^.]+$",
+          "^stun\\.[^.]+\\.[^.]+\\.[^.]+$"
+        ],
+        "server": "dns_direct"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "dns_fakeip",
+        "rewrite_ttl": 1
+      }
+    ],
+    "final": "dns_remote",
+    "independent_cache": true
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "默认代理",
+      "outbounds": [
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ],
+      "default": "新加坡"
+    },
+    {
+      "type": "selector",
+      "tag": "AI",
+      "outbounds": [
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "YouTube",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Google",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "GitHub",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Microsoft",
+      "outbounds": [
+        "直连",
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Apple",
+      "outbounds": [
+        "直连",
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Telegram",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Reddit",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Twitter",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Instagram",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Spotify",
+      "outbounds": [
+        "默认代理",
+        "直连",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "TikTok",
+      "outbounds": [
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Netflix",
+      "outbounds": [
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "PT",
+      "outbounds": [
+        "直连",
+        "默认代理",
+        "新加坡",
+        "日本",
+        "台湾省",
+        "美国",
+        "香港",
+        "韩国",
+        "英国",
+        "欧洲"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "新加坡",
+      "outbounds": [
+        "example-sg"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "日本",
+      "outbounds": [
+        "example-jp"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "台湾省",
+      "outbounds": [
+        "example-tw"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "美国",
+      "outbounds": [
+        "example-us"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "香港",
+      "outbounds": [
+        "example-hk"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "韩国",
+      "outbounds": [
+        "example-kr"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "英国",
+      "outbounds": [
+        "example-uk"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "欧洲",
+      "outbounds": [
+        "example-eu"
+      ]
+    },
+    {
+      "type": "direct",
+      "tag": "直连"
+    },
+    {
+      "type": "socks",
+      "tag": "example-sg",
+      "server": "127.0.0.1",
+      "server_port": 1080
+    },
+    {
+      "type": "socks",
+      "tag": "example-jp",
+      "server": "127.0.0.1",
+      "server_port": 1081
+    },
+    {
+      "type": "socks",
+      "tag": "example-tw",
+      "server": "127.0.0.1",
+      "server_port": 1082
+    },
+    {
+      "type": "socks",
+      "tag": "example-us",
+      "server": "127.0.0.1",
+      "server_port": 1083
+    },
+    {
+      "type": "socks",
+      "tag": "example-hk",
+      "server": "127.0.0.1",
+      "server_port": 1084
+    },
+    {
+      "type": "socks",
+      "tag": "example-kr",
+      "server": "127.0.0.1",
+      "server_port": 1085
+    },
+    {
+      "type": "socks",
+      "tag": "example-uk",
+      "server": "127.0.0.1",
+      "server_port": 1086
+    },
+    {
+      "type": "socks",
+      "tag": "example-eu",
+      "server": "127.0.0.1",
+      "server_port": 1087
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "dns_direct",
+    "final": "默认代理",
+    "rule_set": [
+      {
+        "tag": "private",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/private.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "private_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/private_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "public_tracker",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/public_tracker.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "gfw",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/gfw.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "cn_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/cn_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "cn_lite",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/cn_lite.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "apple_cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/apple_cn.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "microsoft_cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/microsoft_cn.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "adblockmihomolite",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/adblockmihomolite.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "ai",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/ai.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "youtube",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/youtube.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "google",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/google.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "google_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/google_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "github",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/github.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "microsoft",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/microsoft.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "apple",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/apple.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "telegram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/telegram.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "telegram_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/telegram_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "reddit",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/reddit.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "twitter",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/twitter.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "twitter_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/twitter_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "instagram",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/instagram.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "spotify",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/spotify.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "tiktok",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/tiktok.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "netflix",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/netflix.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "netflix_ip",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/netflix_ip.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "tag": "pt",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release/srs/pt.srs",
+        "download_detour": "直连",
+        "update_interval": "24h"
+      },
+      {
+        "type": "inline",
+        "tag": "extra_cn",
+        "rules": [
+          {
+            "domain_suffix": [
+              "aactechnologies.com",
+              "accotest.com",
+              "agibot.com",
+              "aikosolar.com",
+              "aishi.com",
+              "akcome.com",
+              "antbms.com",
+              "antong56.com",
+              "aotecar.com",
+              "apifox.net",
+              "arctechsolar.com",
+              "askpcb.com",
+              "autowell.com",
+              "bambulab.com",
+              "bambulab.net",
+              "baofengenergy.com",
+              "bardese.com",
+              "basicsemi.com",
+              "betterfuse.com",
+              "bielcrystal.com",
+              "binglun.com",
+              "blacksesame.com",
+              "bochu.com",
+              "bohui.com",
+              "bole-machinery.com",
+              "bonafilm.com",
+              "botanee.com",
+              "bwt-bj.com",
+              "byd-electronics.com",
+              "caixin.net",
+              "camc-auto.com",
+              "camel-battery.com",
+              "capchem.com",
+              "ccfgroup.com",
+              "ceec-intl.com",
+              "cem-instruments.com",
+              "cgbchina.com",
+              "chabaidao.com",
+              "chaitin.net",
+              "changan.net",
+              "chintpower.com",
+              "chipanalog.com",
+              "chipsea.com",
+              "chipways.com",
+              "cnbm.com",
+              "comen.com",
+              "comtecsolar.com",
+              "corun.com",
+              "cpolar.top",
+              "crystal-optech.com",
+              "ctrip.net",
+              "cxtc.com",
+              "das-solar.com",
+              "dayunmotor.com",
+              "dazucnc.com",
+              "deepway.com",
+              "delongsteel.com",
+              "delphilaser.com",
+              "desaybattery.com",
+              "desen.com",
+              "dfac.com",
+              "dfdchem.com",
+              "dioo.com",
+              "dongpeng.com",
+              "dongyuechem.com",
+              "dynanonic.com",
+              "east-hope.com",
+              "ecoflow.com",
+              "egingpv.com",
+              "enpower.com",
+              "ep-ep.com",
+              "everdisplay.com",
+              "ewpt.com",
+              "farasis.com",
+              "feibolaser.com",
+              "feishenrv.com",
+              "fenghua-advanced.com",
+              "fenghua-group.com",
+              "flowus.com",
+              "forehope-elec.com",
+              "forwardx.com",
+              "friendess.com",
+              "fscut.com",
+              "funengkeji.com",
+              "gacgroup.com",
+              "gainsil.com",
+              "galanz.com",
+              "galbot.com",
+              "gd-pcb.com",
+              "gloway.com",
+              "goermicro.com",
+              "goodwe-power.com",
+              "gpushare.com",
+              "greatwall-power.com",
+              "guanghe.com",
+              "guosen.com",
+              "guoyao.com",
+              "gzpcb.com",
+              "gzport.com",
+              "haid.com",
+              "handeaxle.com",
+              "hanhecable.com",
+              "hanlaser.com",
+              "hanscnc.com",
+              "haohua.com",
+              "hbclw.com",
+              "heilan.com",
+              "hemaikeji.com",
+              "hengli-group.com",
+              "henglihydraulic.com",
+              "hengyi-group.com",
+              "hesaitech.com",
+              "hgtech.com",
+              "hikmicrotech.com",
+              "hithium.com",
+              "hohem.com",
+              "hopewind.com",
+              "hosonic.com",
+              "huarunwei.com",
+              "huatiankeji.com",
+              "huorong.com",
+              "hwatsing.com",
+              "hymson-laser.com",
+              "icicle.com",
+              "ickey.com",
+              "ikd-china.com",
+              "jianghai.com",
+              "jianlonggroup.com",
+              "jiepute.com",
+              "jingce.com",
+              "jinxin-fertility.com",
+              "jlc-fa.com",
+              "jolywood.com",
+              "juhua-group.com",
+              "kaifa.com",
+              "kailh.com",
+              "karlinmei.com",
+              "katop.com",
+              "kds-china.com",
+              "kelun-biotech.com",
+              "kexing.com",
+              "kingbase.com",
+              "koradior.com",
+              "lansus.com",
+              "lcs-cert.com",
+              "leaptonenergy.com",
+              "leisai.com",
+              "lenovocloud.com",
+              "lepu-group.com",
+              "liancheng-pump.com",
+              "ligao.com",
+              "ligoo.com",
+              "lihe-tech.com",
+              "limxdynamics.com",
+              "lizhonggroup.com",
+              "locyanfrp.com",
+              "luxshare-tech.com",
+              "macro-china.com",
+              "mantall.com",
+              "maxphotonics.com",
+              "meanwell-china.com",
+              "mefrp.com",
+              "megmeet.com",
+              "meigsmart.com",
+              "mgi-tech.com",
+              "microport.com",
+              "micsig.com",
+              "mls-lighting.com",
+              "moco.com",
+              "moon-tech.com",
+              "moondroplab.com",
+              "moore-threads.com",
+              "nangang.com",
+              "narigroup.com",
+              "natcross.com",
+              "naura.com",
+              "ncepower.com",
+              "newpearl.com",
+              "ofilm.com",
+              "olympicpcb.com",
+              "ones.ai",
+              "opple.com",
+              "orientalsemi.com",
+              "paracloud.com",
+              "peric718.com",
+              "pgybox.com",
+              "primarius-tech.com",
+              "prinxchengshan.com",
+              "putailai.com",
+              "qdc.com",
+              "qifancable.com",
+              "qingshan.com",
+              "qingtegroup.com",
+              "qkmtech.com",
+              "re-fire.com",
+              "redbullchina.com",
+              "remegen.com",
+              "renacpower.com",
+              "renben.com",
+              "renesola.com",
+              "rokae.com",
+              "rongsheng.com",
+              "ruipu.com",
+              "run-ic.com",
+              "saic-hongyan.com",
+              "sanan-ic.com",
+              "sctf-crystal.com",
+              "selectdb.com",
+              "semidrive.com",
+              "semipower.com",
+              "semir.net",
+              "senior798.com",
+              "senodia.com",
+              "sewind.com",
+              "sfere-elec.com",
+              "shacman.com",
+              "shangmei.com",
+              "shenzhouintl.com",
+              "shimo.net",
+              "shoto-battery.com",
+              "shpcb.com",
+              "silanwei.com",
+              "silergy.com",
+              "simpcare.com",
+              "simtone.com",
+              "sinexcel.com",
+              "sinoboom.com",
+              "sinofuse.com",
+              "sinopower.com",
+              "sirui.com",
+              "skshu.com",
+              "skyworth.net",
+              "slkormicro.com",
+              "smsl-audio.com",
+              "solargiga.com",
+              "sprocomm.com",
+              "standard-robots.com",
+              "starrocks.com",
+              "steelhome.com",
+              "stellarfrp.top",
+              "suanlix.com",
+              "sungrowpower.com",
+              "sunny-group.com",
+              "sunpaper.com",
+              "sunshinepcb.com",
+              "suntakpcb.com",
+              "sunwinbus.com",
+              "suofeiya-group.com",
+              "sxdq.com",
+              "szclou.com",
+              "talesun.com",
+              "tanchjim.com",
+              "tangshanport.com",
+              "tankeblue.com",
+              "tanway.com",
+              "tcabtech.com",
+              "tengen-electric.com",
+              "three-squirrels.com",
+              "tiannenggroup.com",
+              "tinci.com",
+              "tinno.com",
+              "tolybread.com",
+              "tongding.com",
+              "totolink.com",
+              "tpv-tech.com",
+              "trunk.tech",
+              "tteb.com",
+              "tw-solar.com",
+              "usiglobal.com",
+              "uugreenpower.com",
+              "uwlaser.com",
+              "vcta-aoi.com",
+              "victor-meter.com",
+              "vidu.com",
+              "vidu.studio",
+              "vision-batt.com",
+              "visionox.com",
+              "wahaha.com",
+              "wasion.com",
+              "we-con.com",
+              "weihangrv.com",
+              "weilong.com",
+              "x-epic.com",
+              "xduoo.com",
+              "xiangfenghua.com",
+              "xiaoyuzhou.com",
+              "xingfa.com",
+              "xinje.com",
+              "xinxingrv.com",
+              "xsky.com",
+              "yanfeng.com",
+              "yeston.com",
+              "yidao.com",
+              "yiling.com",
+              "youibot.com",
+              "yunnangreen.com",
+              "yuque.net",
+              "zc-rubber.com",
+              "zdtco.com",
+              "zhaoyichuangxin.com",
+              "zhende.com",
+              "zhenhuaxing.com",
+              "zhida.com",
+              "zhong-an.com",
+              "zhonghuan.com",
+              "zhongyi-tech.com",
+              "zjpcb.com",
+              "zmj.com",
+              "ztesoft.com",
+              "zttcable.com",
+              "zwz-bearing.com"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "inline",
+        "tag": "coolapk_ads",
+        "rules": [
+          {
+            "domain": [
+              "dgstatic.jd.com",
+              "mktm.jd.com",
+              "dg.k.jd.com",
+              "yumao.puata.info",
+              "api-access.pangolin-sdk-toutiao.com",
+              "baichuan-sdk.alicdn.com",
+              "log-api.pangolin-sdk-toutiao.com",
+              "applog.uc.cn",
+              "adashbc.ut.taobao.com",
+              "adashxgc.ut.taobao.com",
+              "mssdk.volces.com",
+              "gromore.pangolin-sdk-toutiao.com",
+              "zijieapi.com",
+              "unioncom.cc",
+              "telecome.cn",
+              "tnc3-alisc1.zijieapi.com",
+              "lf-cdn-tos.bytescm.com",
+              "mon.zijieapi.com",
+              "utoken.umeng.com",
+              "pangolin-sdk-toutiao1.com",
+              "shuzilm.cn",
+              "toblog.ctobsnssdk.com",
+              "adim.pinduoduo.com",
+              "pangolin-sdk-toutiao-b.com",
+              "pangolin.snssdk.com",
+              "pglstatp-toutiao.com",
+              "ulogs.umengcloud.com",
+              "ulogs.umeng.com",
+              "safebrowsing.urlsec.qq.com",
+              "mum.hzchengdun.com",
+              "adsmind.gdtimg.com",
+              "guid.tpns.tencent.com",
+              "sdk.e.qq.com",
+              "cnlogs.umengcloud.com",
+              "access1.tpns.tencent.com",
+              "global-iuni.checktrustworthiness.com",
+              "mi.gdt.qq.com",
+              "log.tpns.tencent.com",
+              "webcast-open.douyin.com",
+              "toblog.volceapplog.com",
+              "vod-license-m.volccdn.com",
+              "klink.volceapplog.com",
+              "tobapplog.volceapplog.com",
+              "vod-license-b.volccdn.com"
+            ]
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "protocol": "bittorrent",
+        "outbound": "直连"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "直连"
+      },
+      {
+        "rule_set": [
+          "private",
+          "private_ip"
+        ],
+        "outbound": "直连"
+      },
+      {
+        "rule_set": [
+          "public_tracker",
+          "apple_cn",
+          "microsoft_cn",
+          "extra_cn"
+        ],
+        "outbound": "直连"
+      },
+      {
+        "domain": [
+          "fsend.cn"
+        ],
+        "outbound": "直连"
+      },
+      {
+        "domain_suffix": [
+          "mcdn.bilivideo.com",
+          "mcdn.bilivideo.cn"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "adblockmihomolite",
+          "coolapk_ads"
+        ],
+        "action": "reject"
+      },
+      {
+        "network": "udp",
+        "port": [
+          443
+        ],
+        "rule_set": [
+          "youtube"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "ai"
+        ],
+        "outbound": "AI"
+      },
+      {
+        "domain": [
+          "anthropic.auth0.com",
+          "anthropic-com.ghost.io",
+          "anthropic.com.cdn.cloudflare.net",
+          "browser-intake-us5-datadoghq.com",
+          "cdn.usefathom.com",
+          "aiplatform.googleapis.com",
+          "copilot.github.com"
+        ],
+        "outbound": "AI"
+      },
+      {
+        "domain_suffix": [
+          "statsigapi.net",
+          "sentry.io",
+          "intercom.io",
+          "intercomcdn.com",
+          "augmentcode.com",
+          "cognition.ai",
+          "fireworks.ai",
+          "together.ai",
+          "together.xyz",
+          "sambanova.ai",
+          "fal.ai",
+          "replicate.com",
+          "ampcode.com",
+          "factory.ai",
+          "runwayml.com",
+          "udio.com",
+          "pika.art",
+          "character.ai"
+        ],
+        "outbound": "AI"
+      },
+      {
+        "rule_set": [
+          "youtube"
+        ],
+        "outbound": "YouTube"
+      },
+      {
+        "rule_set": [
+          "google"
+        ],
+        "outbound": "Google"
+      },
+      {
+        "rule_set": [
+          "github"
+        ],
+        "outbound": "GitHub"
+      },
+      {
+        "rule_set": [
+          "microsoft"
+        ],
+        "outbound": "Microsoft"
+      },
+      {
+        "rule_set": [
+          "apple"
+        ],
+        "outbound": "Apple"
+      },
+      {
+        "rule_set": [
+          "telegram"
+        ],
+        "outbound": "Telegram"
+      },
+      {
+        "rule_set": [
+          "reddit"
+        ],
+        "outbound": "Reddit"
+      },
+      {
+        "rule_set": [
+          "twitter"
+        ],
+        "outbound": "Twitter"
+      },
+      {
+        "rule_set": [
+          "instagram"
+        ],
+        "outbound": "Instagram"
+      },
+      {
+        "rule_set": [
+          "spotify"
+        ],
+        "outbound": "Spotify"
+      },
+      {
+        "rule_set": [
+          "tiktok"
+        ],
+        "outbound": "TikTok"
+      },
+      {
+        "rule_set": [
+          "netflix"
+        ],
+        "outbound": "Netflix"
+      },
+      {
+        "rule_set": [
+          "pt"
+        ],
+        "outbound": "PT"
+      },
+      {
+        "rule_set": [
+          "google_ip"
+        ],
+        "outbound": "Google"
+      },
+      {
+        "rule_set": [
+          "telegram_ip"
+        ],
+        "outbound": "Telegram"
+      },
+      {
+        "rule_set": [
+          "twitter_ip"
+        ],
+        "outbound": "Twitter"
+      },
+      {
+        "rule_set": [
+          "netflix_ip"
+        ],
+        "outbound": "Netflix"
+      },
+      {
+        "rule_set": [
+          "gfw"
+        ],
+        "outbound": "默认代理"
+      },
+      {
+        "rule_set": [
+          "cn_lite"
+        ],
+        "outbound": "直连"
+      },
+      {
+        "action": "resolve",
+        "server": "dns_direct"
+      },
+      {
+        "rule_set": [
+          "cn_ip"
+        ],
+        "outbound": "直连"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "直连"
+      }
+    ]
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true
+    }
+  }
+}

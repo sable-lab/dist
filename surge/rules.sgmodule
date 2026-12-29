@@ -1,0 +1,73 @@
+#!name=Sable Lab
+#!desc=双栈分流与防环 DNS 规则模块 (2026-12-29)
+# Built: 2026-12-29 | Rules: https://fastly.jsdelivr.net/gh/sable-lab/rules@release
+# Note: Tier 2 Surge 叠加模块（iOS Lite 非劫持前置覆盖，不含 cn_lite/GEOIP/FINAL 兜底）；需与已定义默认代理及服务策略组的主配置配合使用
+
+[Host]
+dns.alidns.com = 223.5.5.5, 223.6.6.6, 2400:3200::1, 2400:3200:baba::1
+doh.pub = 1.12.12.12, 120.53.53.53
+dns.cloudflare.com = 1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001
+dns.google = 8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844
+services.googleapis.cn = services.googleapis.com
+mcdn.bilivideo.com = 0.0.0.0, ::
+*.mcdn.bilivideo.com = 0.0.0.0, ::
+mcdn.bilivideo.cn = 0.0.0.0, ::
+*.mcdn.bilivideo.cn = 0.0.0.0, ::
+
+[Rule]
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/private.domainset,DIRECT
+RULE-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/private_ip.list,DIRECT,no-resolve
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/adblockmihomolite.domainset,广告拦截
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/coolapk_ads.domainset,广告拦截
+DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
+DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/public_tracker.domainset,DIRECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/apple_cn.domainset,DIRECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/microsoft_cn.domainset,DIRECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/steam_cn.domainset,DIRECT
+DOMAIN,fsend.cn,DIRECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/extra_cn.domainset,DIRECT
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/ai.domainset,AI
+DOMAIN,anthropic.auth0.com,AI
+DOMAIN,anthropic-com.ghost.io,AI
+DOMAIN,anthropic.com.cdn.cloudflare.net,AI
+DOMAIN-SUFFIX,statsigapi.net,AI
+DOMAIN,browser-intake-us5-datadoghq.com,AI
+DOMAIN-SUFFIX,sentry.io,AI
+DOMAIN-SUFFIX,intercom.io,AI
+DOMAIN-SUFFIX,intercomcdn.com,AI
+DOMAIN,cdn.usefathom.com,AI
+DOMAIN-SUFFIX,augmentcode.com,AI
+DOMAIN,aiplatform.googleapis.com,AI
+DOMAIN-SUFFIX,cognition.ai,AI
+DOMAIN-SUFFIX,fireworks.ai,AI
+DOMAIN-SUFFIX,together.ai,AI
+DOMAIN-SUFFIX,together.xyz,AI
+DOMAIN-SUFFIX,sambanova.ai,AI
+DOMAIN-SUFFIX,fal.ai,AI
+DOMAIN-SUFFIX,replicate.com,AI
+DOMAIN-SUFFIX,ampcode.com,AI
+DOMAIN-SUFFIX,factory.ai,AI
+DOMAIN-SUFFIX,runwayml.com,AI
+DOMAIN-SUFFIX,udio.com,AI
+DOMAIN-SUFFIX,pika.art,AI
+DOMAIN-SUFFIX,character.ai,AI
+DOMAIN,copilot.github.com,AI
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/youtube.domainset,YouTube
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/google.domainset,Google
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/github.domainset,GitHub
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/microsoft.domainset,Microsoft
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/apple.domainset,Apple
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/telegram.domainset,Telegram
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/reddit.domainset,Reddit
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/twitter.domainset,Twitter
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/instagram.domainset,Instagram
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/spotify.domainset,Spotify
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/tiktok.domainset,TikTok
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/netflix.domainset,Netflix
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/pt.domainset,PT
+RULE-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/google_ip.list,Google,no-resolve
+RULE-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/telegram_ip.list,Telegram,no-resolve
+RULE-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/twitter_ip.list,Twitter,no-resolve
+RULE-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/netflix_ip.list,Netflix,no-resolve
+DOMAIN-SET,https://fastly.jsdelivr.net/gh/sable-lab/rules@release/list/gfw.domainset,默认代理

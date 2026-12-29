@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-29",
+  "buildDate": "2026-12-29",
+  "ruleBase": "https://fastly.jsdelivr.net/gh/sable-lab/rules@release",
+  "totalFiles": 12,
+  "totalBytes": 518961,
+  "files": [
+    {
+      "target": "mihomo-override",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "mihomo/override.js",
+      "bytes": 68695,
+      "sha256": "6f289ef273e0214dde6214c1298d7741ed6ab88c2d313d40773f603346a958ed"
+    },
+    {
+      "target": "mihomo-yaml",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "mihomo/config.yaml",
+      "bytes": 82873,
+      "sha256": "db9b946b0ecc5ba68916860fce39bc06a2ba245a819f0b2135588f9a2a546a69"
+    },
+    {
+      "target": "mihomo-yaml",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "mihomo/panel.yaml",
+      "bytes": 84854,
+      "sha256": "45e4e2c7b78fe2b3ba8692cdd88da9fba602e0db8fef5ee1b5b3a7974a03c2f0"
+    },
+    {
+      "target": "3x-ui",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "3x-ui/clash-rules.yaml",
+      "bytes": 43193,
+      "sha256": "b81ee6e071f6681249080fda609792306ddf211d0fa28a801b0a840158f302df"
+    },
+    {
+      "target": "sing-box",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "sing-box/config.json",
+      "bytes": 44910,
+      "sha256": "3bcfc4f3abb331b4a8c51655fc4b62eeb8f829d07a5e52b7ed68904223ccdc75"
+    },
+    {
+      "target": "sing-box",
+      "tier": 1,
+      "verification": "kernel-ci",
+      "status": "verified",
+      "path": "sing-box/ios-lite.json",
+      "bytes": 32135,
+      "sha256": "7dcbe9b6f22f0b1fcfabfcde8c8f29bc7e0f1cc8332e81a187d14eb1d501cfa5"
+    },
+    {
+      "target": "egern",
+      "tier": 1,
+      "verification": "official-spec",
+      "status": "spec-tested",
+      "path": "egern/config.yaml",
+      "bytes": 24170,
+      "sha256": "73e616ee59c70df7ea0fe58059a1ed7308a646836635d54074ee9dda2940063f"
+    },
+    {
+      "target": "qx",
+      "tier": 1,
+      "verification": "official-spec",
+      "status": "spec-tested",
+      "path": "quantumult-x/config.conf",
+      "bytes": 21418,
+      "sha256": "913178da4ec150b8fec0ce83696655bcc3e26f7102b3b49a848b24993a285f2d"
+    },
+    {
+      "target": "shadowrocket",
+      "tier": 3,
+      "verification": "community-unverified",
+      "status": "experimental",
+      "path": "shadowrocket/config.conf",
+      "bytes": 16622,
+      "sha256": "abea254dc284524cc4d19b8a9fe052841114f3d5981fdc5ae7ee71a3e656fba1"
+    },
+    {
+      "target": "stash",
+      "tier": 2,
+      "verification": "official-spec",
+      "status": "spec-tested",
+      "path": "stash/override.stoverride",
+      "bytes": 68503,
+      "sha256": "4e591fc9aac426a8099ab32e914428b74a60d2bf5140c1aa8b66138a1b0233a5"
+    },
+    {
+      "target": "surge",
+      "tier": 2,
+      "verification": "official-spec",
+      "status": "spec-tested",
+      "path": "surge/config.conf",
+      "bytes": 27156,
+      "sha256": "491133881e9fb8057aec57fff202314b239b83ef30f58424e508303d1bf33535"
+    },
+    {
+      "target": "surge",
+      "tier": 2,
+      "verification": "official-spec",
+      "status": "spec-tested",
+      "path": "surge/rules.sgmodule",
+      "bytes": 4432,
+      "sha256": "43731b2f5b73418f014136819ee6a21d83297bcc2839428eb0a85efe4841eb9e"
+    }
+  ]
+}
